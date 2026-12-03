@@ -10,7 +10,24 @@
 
     <?php
     // Inclui o arquivo de referências (conexão com o banco de dados e arquivos CSS/Bootstrap)
-    include "referencias.php"
+    include "referencias.php";
+
+
+    // Operação de Remção - DELETE
+    // Capturar o ID para ser removido
+    $id = $_GET["id"];
+
+    $sql = $conexao -> prepare("DELETE FROM tarefa WHERE id = ?");
+    $sql -> bind_param("i", $id);
+
+    if ($sql -> execute())
+        {
+            echo "<h1 class='alert'>Tarefa excluída<\h1>";
+        } else 
+            {
+                echo "<h1>Erro ao excluir o registro<\h1>";
+            }
+
     ?>
 </head>
 

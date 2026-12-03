@@ -10,7 +10,30 @@
 
     <?php
     // Inclui o arquivo de referências (conexão, folhas de estilo CSS e Bootstrap)
-    include "referencias.php"
+    include "referencias.php";
+
+    $id = $_GET["id"];
+    $descricao = $_POST["descricao"];
+    $data_entrega = $_POST["txtData"];
+    $prioridade =  $_POST["txtPrioridade"];
+    $responsavel = $_POST["txtResponsavel"];
+
+    $sql = $conexao -> prepare("UPDATE tarefa SET descricao = ?, data_entrega = ?, prioridade = ?, responsavel = ? WHERE id = ?");
+    $sql -> bind_param("ssssi", $descricao, $data_entrega, $prioridade, $responsavel, $id);
+
+    if ($sql -> execute())
+        {
+            echo "<h1>Atualizado com sucesso<\h1>";
+        } else 
+            {
+                echo "<h1>Erro ao atualizar<\h1>";
+            }
+
+
+
+
+
+
     ?>
 </head>
 
